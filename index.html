@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern, responsive, and robust JavaScript Form Validation System with real-time feedback, password strength meter, async validation, and accessible states.">
+  <title>JS Form Validation System | Modern Interactive Validator</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti Particle Canvas for Submission Celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="app-container">
+    
+    <!-- Top Action Bar -->
+    <header class="top-bar">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span>Validation Engine v2.0</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-fill-demo" class="icon-btn" type="button" title="Fill with valid sample data">
+          <span>✨</span> Fill Demo
+        </button>
+        <button id="btn-theme-toggle" class="icon-btn" type="button" title="Toggle Theme (Dark / Light)">
+          <span id="theme-icon">☀️</span> <span id="theme-text">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Registration Form Card -->
+    <section class="form-card">
+      <div class="form-header">
+        <h1>Create Account</h1>
+        <p>Experience real-time interactive JavaScript client-side validation</p>
+      </div>
+
+      <form id="registration-form" novalidate>
+        <div class="form-grid">
+          
+          <!-- Full Name -->
+          <div class="form-group" id="group-fullName">
+            <label class="form-label" for="fullName">
+              <span>Full Name <span class="required-badge">*</span></span>
+              <span class="field-hint">Min. 3 letters</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="fullName" 
+                name="fullName" 
+                class="form-control" 
+                placeholder="e.g. Alex Morgan"
+                autocomplete="name"
+              >
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Username (with simulated Async Check) -->
+          <div class="form-group" id="group-username">
+            <label class="form-label" for="username">
+              <span>Username <span class="required-badge">*</span></span>
+              <span class="field-hint">Alphanumeric (3-16 chars)</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="username" 
+                name="username" 
+                class="form-control" 
+                placeholder="e.g. alex_99"
+                autocomplete="username"
+              >
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group" id="group-email">
+            <label class="form-label" for="email">
+              <span>Email Address <span class="required-badge">*</span></span>
+              <span class="field-hint">Standard format</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-control" 
+                placeholder="alex@example.com"
+                autocomplete="email"
+              >
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group" id="group-phone">
+            <label class="form-label" for="phone">
+              <span>Phone Number <span class="required-badge">*</span></span>
+              <span class="field-hint">10 digits</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                class="form-control" 
+                placeholder="e.g. +1 555 123 4567"
+                autocomplete="tel"
+              >
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Date of Birth (Age 18+ Check) -->
+          <div class="form-group" id="group-dob">
+            <label class="form-label" for="dob">
+              <span>Date of Birth <span class="required-badge">*</span></span>
+              <span class="field-hint">Must be 18+</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="date" 
+                id="dob" 
+                name="dob" 
+                class="form-control"
+              >
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Country / Region -->
+          <div class="form-group" id="group-country">
+            <label class="form-label" for="country">
+              <span>Country / Region <span class="required-badge">*</span></span>
+            </label>
+            <div class="input-wrapper">
+              <select id="country" name="country" class="form-control">
+                <option value="">-- Select Country --</option>
+                <option value="US">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+                <option value="IN">India</option>
+                <option value="DE">Germany</option>
+                <option value="JP">Japan</option>
+              </select>
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group full-width" id="group-password">
+            <label class="form-label" for="password">
+              <span>Password <span class="required-badge">*</span></span>
+              <span class="field-hint">Entropy Analysis</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                class="form-control" 
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+              >
+              <button type="button" class="input-action-btn" id="toggle-password-visibility" aria-label="Toggle Password Visibility" title="Show / Hide Password">
+                👁️
+              </button>
+              <span class="input-status-icon">✓</span>
+            </div>
+            
+            <!-- Real-time Password Strength Meter -->
+            <div class="strength-meter-container">
+              <div class="strength-bar-bg">
+                <div class="strength-bar-fill" id="strength-bar"></div>
+              </div>
+              <div class="strength-meta">
+                <span class="field-hint">Strength: <strong id="strength-text" class="strength-label">None</strong></span>
+                <span class="field-hint" id="strength-percent">0%</span>
+              </div>
+            </div>
+
+            <!-- Password Requirements Checklist -->
+            <div class="password-criteria-list">
+              <div class="criteria-item" id="crit-length">
+                <span class="criteria-icon">○</span> At least 8 characters
+              </div>
+              <div class="criteria-item" id="crit-upper">
+                <span class="criteria-icon">○</span> Uppercase letter (A-Z)
+              </div>
+              <div class="criteria-item" id="crit-lower">
+                <span class="criteria-icon">○</span> Lowercase letter (a-z)
+              </div>
+              <div class="criteria-item" id="crit-number">
+                <span class="criteria-icon">○</span> Number (0-9)
+              </div>
+              <div class="criteria-item full-width" id="crit-special">
+                <span class="criteria-icon">○</span> Special character (!@#$%^&*)
+              </div>
+            </div>
+
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group full-width" id="group-confirmPassword">
+            <label class="form-label" for="confirmPassword">
+              <span>Confirm Password <span class="required-badge">*</span></span>
+              <span class="field-hint">Must match password</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="password" 
+                id="confirmPassword" 
+                name="confirmPassword" 
+                class="form-control" 
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+              >
+              <button type="button" class="input-action-btn" id="toggle-confirm-visibility" aria-label="Toggle Confirm Password Visibility" title="Show / Hide Password">
+                👁️
+              </button>
+              <span class="input-status-icon">✓</span>
+            </div>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+          <!-- Terms and Conditions Checkbox -->
+          <div class="form-group full-width checkbox-group" id="group-terms">
+            <label class="checkbox-label" for="terms">
+              <input type="checkbox" id="terms" name="terms">
+              <span>I agree to the <a href="#terms" onclick="event.preventDefault()">Terms of Service</a> and <a href="#privacy" onclick="event.preventDefault()">Privacy Policy</a>. <span class="required-badge">*</span></span>
+            </label>
+            <div class="error-feedback" role="alert"></div>
+          </div>
+
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="form-actions">
+          <button type="button" id="btn-reset" class="btn-secondary">
+            Reset Form
+          </button>
+          <button type="submit" id="btn-submit" class="btn-primary">
+            <span>Create Account</span> →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- State Inspector / Debugger Accordion -->
+    <section class="debug-drawer" id="debug-drawer">
+      <div class="debug-header" id="debug-toggle">
+        <h3><span>🔍</span> Live Form State Inspector</h3>
+        <span id="debug-status-pill" class="brand-badge" style="font-size: 0.75rem;">State: Invalid</span>
+      </div>
+      <div class="debug-content">
+        <pre class="debug-json" id="debug-json">Loading state...</pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Submission Success Modal -->
+  <div class="modal-backdrop" id="success-modal">
+    <div class="modal-card">
+      <div class="modal-icon">✓</div>
+      <h2>Validation Passed!</h2>
+      <p>Your account registration payload was verified and processed successfully.</p>
+      
+      <div class="modal-payload-preview" id="modal-payload-preview">
+        <!-- Form payload JSON rendered dynamically -->
+      </div>
+
+      <button type="button" class="btn-primary" id="btn-modal-close" style="width: 100%;">
+        Close & Continue
+      </button>
+    </div>
+  </div>
+
+  <script src="validator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
